@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</title>
+  <desc id="desc">Animated typewriter title for 0% Code Breaker</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#050507"/>
+      <stop offset="0.55" stop-color="#18070c"/>
+      <stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff1744"/>
+      <stop offset="0.5" stop-color="#ff5270"/>
+      <stop offset="1" stop-color="#b0002a"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="typingClip">
+      <rect x="80" y="55" width="0" height="90" rx="4">
+        <animate attributeName="width" dur="3.2s" repeatCount="indefinite" values="0;1040;1040;0" keyTimes="0;0.62;0.78;1"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="220" rx="28" fill="url(#bg)"/>
+  <path d="M40 178H1160" stroke="#7d1027" stroke-width="2" opacity=".8"/>
+  <path d="M80 42H1120" stroke="#ff1744" stroke-width="2" opacity=".35"/>
+  <g clip-path="url(#typingClip)" filter="url(#glow)">
+    <text x="80" y="132" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" letter-spacing="3" fill="url(#red)">𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</text>
+  </g>
+  <rect x="80" y="55" width="7" height="88" rx="3" fill="#ff1744" filter="url(#glow)">
+    <animate attributeName="x" dur="3.2s" repeatCount="indefinite" values="80;1110;1110;80" keyTimes="0;0.62;0.78;1"/>
+    <animate attributeName="opacity" dur="0.7s" repeatCount="indefinite" values="1;0.15;1"/>
+  </rect>
+  <text x="600" y="190" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="7" fill="#ff9aaa">MULTI-NUMBER WHATSAPP BOT</text>
+</svg>

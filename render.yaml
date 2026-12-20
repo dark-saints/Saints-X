@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: zero-code-breaker-md
+    env: node
+    plan: free
+    buildCommand: npm ci --legacy-peer-deps --omit=dev
+    startCommand: node index.js
+    envVars:
+      - key: OWNER_NUMBER
+        sync: false
+      - key: BOT_OWNER
+        value: Code Breaker
+      - key: NODE_VERSION
+        value: 24.x
+      - key: TZ
+        value: Africa/Nairobi

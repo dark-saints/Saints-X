@@ -1,0 +1,21 @@
+{
+  "name": "ZeroCodeBreaker-MD",
+  "description": "0% Code Breaker v5.1 — multi-number pairing bot with refreshed neon UI",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "md"
+  ],
+  "success_url": "/",
+  "stack": "heroku-24",
+  "formation": { "web": { "quantity": 1, "size": "basic" } },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "repository": "https://github.com/dark-saints/0-code-breaker",
+  "logo": "https://raw.githubusercontent.com/dark-saints/0-code-breaker/main/assets/bot_logo.png",
+  "website": "https://github.com/dark-saints/0-code-breaker"
+}
