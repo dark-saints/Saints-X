@@ -74,197 +74,22 @@ keith({
   pattern: 'menu',
   aliases: ['help', 'commands', 'cmds'],
   category: 'general',
-  description: 'Native flow menu with clickable image',
+  description: 'Show all available commands',
   filename: __filename
 }, async (from, client, conText) => {
-  const { sender, botname, botPic, expiryDisplay, pushName, reply } = conText;
-  const userId = sender;
-
-  if (activeMenus.has(userId)) {
-    const { handler } = activeMenus.get(userId);
-    client.ev.off('messages.upsert', handler);
-    activeMenus.delete(userId);
-  }
-
   initializeCommands();
-  const categories = Object.keys(commandList).sort((a, b) => a.localeCompare(b));
-
-  const nextPageSections = categories.map((cat) => ({
-    rows: [
-      {
-        title: cat,
-        description: `There are ${commandList[cat].length} commands`,
-        id: `menu_cat_${cat}`
-      }
-    ]
-  }));
-
-  const caption =
-    `👋 Hey, @${sender.split('@')[0]}\n\n` +
-    `╭───〔 *${botname}* 〕──────┈\n` +
-    `│✵│▸ 𝐓𝐎𝐓𝐀𝐋 𝐏𝐋𝐔𝐆𝐈𝐍𝐒: ${totalCommands}\n` +
-    `╰──────────────────────⊷\n\n` +
-    ` Tap *Browse Categories* to see commands.`;
-
-  try {
-    const imgUrl = botPic || 'https://files.catbox.moe/placeholder.jpg';
-    const rawBuf = (await axios.get(imgUrl, { responseType: 'arraybuffer', timeout: 60000 })).data;
-
-    const resized = await sharp(Buffer.from(rawBuf))
-      .resize(800, 436, { fit: 'cover', position: 'center' })
-      .jpeg({ quality: 90 })
-      .toBuffer();
-
-    const media = await prepareWAMessageMedia(
-      { image: resized },
-      { upload: client.waUploadToServer }
-    );
-
-    const quoted = locationQuoted(pushName);
-
-    const payload = {
-      interactiveMessage: {
-        header: {
-          title: botname || 'Menu',
-          subtitle: "",
-          hasMediaAttachment: true,
-          productMessage: {
-            product: {
-              productImage: media.imageMessage,
-              title: botname || 'Menu',
-              description: "Click to open hosting site",
-              currencyCode: "",
-              retailerId: "",
-              url: "https://hosting.keithsite.lol",
-              productImageCount: 1
-            },
-            businessOwnerJid: "0@s.whatsapp.net"
-          }
-        },
-        body: {
-          text: caption
-        },
-        footer: {
-          // Fixed the missing backtick here
-          text: `You can as well use:
-> ${conText.prefix || '.'}menu2 (Full Text List)
-> ${conText.prefix || '.'}menu3 (Interactive Reply Menu)
-
-> ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ ʙʏ ${botname || 'Keith'}`
-        },
-        nativeFlowMessage: {
-          buttons: [
-            {
-              name: "single_select",
-              buttonParamsJson: "{\"has_multiple_buttons\":true}"
-            },
-            {
-              name: "call_permission_request",
-              buttonParamsJson: "{\"has_multiple_buttons\":true}"
-            },
-            {
-              name: "cta_url",
-              buttonParamsJson: JSON.stringify({
-                display_text: "Hosting Site",
-                url: "https://hosting.keithsite.lol",
-                merchant_url: "https://hosting.keithsite.lol",
-                has_multiple_buttons: true
-              })
-            },
-            {
-              name: "single_select",
-              buttonParamsJson: JSON.stringify({
-                title: "Next Page",
-                sections: nextPageSections,
-                has_multiple_buttons: true
-              })
-            }
-          ],
-          messageParamsJson: JSON.stringify({
-            limited_time_offer: {
-              text: 'Advert: keith bot hosting site at affordable price',
-              url: 'https://hosting.keithsite.lol',
-              copy_code: 'hosting.keithsite.lol',
-              expiration_time: Date.now() + (24 * 60 * 60 * 1000) // Ends tomorrow
-            },
-            bottom_sheet: {
-              in_thread_buttons_limit: 2,
-              divider_indices: [1, 2, 3, 4, 5, 999],
-              list_title: "Select Menu",
-              button_title: "Tap Here!"
-            },
-            tap_target_configuration: {
-              title: botname || 'Menu',
-              description: "WhatsApp Bot",
-              canonical_url: "https://hosting.keithsite.lol",
-              domain: "https://hosting.keithsite.lol",
-              button_index: 0
-            }
-          })
-        },
-        contextInfo: {
-          mentionedJid: [sender],
-          groupMentions: [],
-          statusAttributions: [],
-          forwardingScore: 1,
-          isForwarded: true,
-          quotedMessage: quoted.message,
-          participant: quoted.key.participant,
-          stanzaId: 'status@broadcast'
-        }
-      }
-    };
-
-    await client.relayMessage(from, payload, {
-      messageId: randomUUID(),
-      additionalNodes
-    });
-
-  } catch (err) {
-    console.error('menu error:', err);
-    return reply(`❌ ${err.message}`);
-  }
-
-  const handler = async (update) => {
-    const msg = update.messages?.[0];
-    if (!msg?.message) return;
-    if (msg.key.remoteJid !== from) return;
-
-    const resp = msg.message.interactiveResponseMessage?.nativeFlowResponseMessage;
-    if (!resp) return;
-
-    let params = {};
-    try {
-      params = JSON.parse(resp.paramsJson || '{}');
-    } catch { return; }
-
-    const selectedId = params.id || params.selectedId;
-    if (!selectedId) return;
-
-    if (selectedId.startsWith('menu_cat_')) {
-      const category = selectedId.replace('menu_cat_', '');
-      await client.sendMessage(from, {
-        image: { url: botPic },
-        caption: getCategoryText(category),
-        mentions: [sender],
-        contextInfo: {
-          quotedMessage: locationQuoted().message,
-          participant: locationQuoted().key.participant,
-          stanzaId: 'status@broadcast'
-        }
-      }, { quoted: msg });
-    }
-  };
-
-  client.ev.on('messages.upsert', handler);
-  activeMenus.set(userId, { handler });
-
-  setTimeout(() => {
-    if (activeMenus.has(userId)) {
-      client.ev.off('messages.upsert', activeMenus.get(userId).handler);
-      activeMenus.delete(userId);
-    }
-  }, 600000);
+  const prefix = conText.prefix || '.';
+  const categories = Object.keys(commandList).sort();
+  const body = [
+    `╭━━━〔 ${conText.botname || 'Code Breaker'} 〕━━━╮`,
+    `┃ Total commands: ${totalCommands}`,
+    `╰━━━━━━━━━━━━━━━━━━━━╯`,
+    '',
+    ...categories.map(cat => `*${cat}*\n${commandList[cat].map(cmd => `${prefix}${cmd}`).join('  ')}`),
+    '',
+    `Use ${prefix}menu2 or ${prefix}menu3 for alternate menus.`
+  ].join('\\n');
+  await client.sendMessage(from, { text: body }, { quoted: conText.mek });
 });
 
 //========================================================================================================================

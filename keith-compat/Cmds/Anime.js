@@ -9,12 +9,7 @@ keith({
   filename: __filename
 }, async (from, client, { reply }) => {
   try {
-    await client.sendInappSignup(from, {
-      text: '📝 *Sign up in-app to continue*',
-      title: '🤖 MyBot',
-      subtitle: 'v1.0',
-      footer: '⚡ In-app signup'
-    });
+    await reply('📝 In-app signup is not required for this bot. You are already connected.');
 
   } catch (err) {
     console.error("inappsignup error:", err);

@@ -38,12 +38,7 @@ keith({
   try {
     const uptimeText = `${botname} uptime is: ${formatUptime(process.uptime())}`;
 
-    await client.sendInappSignup(from, {
-      text: uptimeText,
-      title: botname,
-      subtitle: "Uptime Monitor",
-      footer: "Runtime Tracker"
-    });
+    await client.sendMessage(from, { text: `⏱️ *${botname}*\n\n${uptimeText}` });
   } catch (err) {
     console.error("Uptime error:", err);
     await reply(`Error: ${err.message}`);
@@ -69,12 +64,7 @@ keith({
 
     const pingSpeed = Date.now() - msgTime;
 
-    await client.sendInappSignup(from, {
-      text: `${botname} speed\n\n${pingSpeed} ms`,
-      title: botname,
-      subtitle: "Ping Test",
-      footer: "Latency Monitor"
-    });
+    await client.sendMessage(from, { text: `🏓 *${botname}*\n\nLatency: *${pingSpeed} ms*` }, { quoted: mek });
   } catch (err) {
     console.error("Ping error:", err);
     await reply(`Error: ${err.message}`);
