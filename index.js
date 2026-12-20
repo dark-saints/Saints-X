@@ -110,37 +110,96 @@ function pairingIdFor(sessionDir) {
 const pairingPage = `<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b141a">
-<title>Link a device | 0% Code Breaker</title>
+<title>Pair | 0% Code Breaker</title>
 <style>
-:root{color-scheme:dark;--green:#25d366;--deep:#16b957;--ink:#e9edef;--muted:#8696a0;--line:#26343b;--paper:#111b21;--wash:#0b141a}
-*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,#173a36 0,#0b141a 46%,#080e12 100%);color:var(--ink)}
-.topbar{height:76px;display:flex;align-items:center;max-width:1100px;margin:auto;padding:0 22px;color:var(--ink)}.brandmark{width:42px;height:42px;border-radius:50%;background:#25d366;color:#07130e;display:grid;place-items:center;font-size:22px;font-weight:800;margin-right:12px;box-shadow:0 0 24px #25d36635}.brand{font-size:17px;font-weight:650;letter-spacing:.1px}.secure{margin-left:auto;font-size:13px;color:#b8c7ce;display:flex;align-items:center;gap:8px}
-main{width:min(100% - 32px,920px);margin:34px auto 56px;background:linear-gradient(145deg,#142128,#101a20);border:1px solid #2a3b42;border-radius:16px;box-shadow:0 24px 80px #0008;min-height:480px;display:grid;grid-template-columns:1.08fr .92fr;overflow:hidden}.intro{padding:52px 48px;border-right:1px solid var(--line)}.eyebrow{color:var(--green);font-weight:700;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}h1{font-size:28px;line-height:1.25;font-weight:600;margin:12px 0}.lead{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 30px}.steps{list-style:none;margin:0;padding:0;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 22px 42px;color:#b8c7ce;font-size:14px;line-height:1.55}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#183c31;color:var(--green);display:grid;place-items:center;font-weight:700;font-size:13px}.steps strong{color:#edf3f4;font-weight:650}.note{padding:13px 15px;background:#0d171c;border:1px solid #26383e;border-left:3px solid var(--green);border-radius:8px;color:#91a2aa;font-size:12px;line-height:1.55;margin-top:2px}
-.panel{padding:50px 42px;display:flex;flex-direction:column;justify-content:center}.panel h2{font-size:19px;font-weight:650;margin:0 0 8px}.panel>p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 25px}.field-label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}.input-wrap{display:flex;border:1px solid #33444a;border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}.input-wrap:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #25d36620}.prefix{display:flex;align-items:center;padding:0 12px;background:#17242a;border-right:1px solid var(--line);font-size:14px;color:#a9b8be;white-space:nowrap}input{width:100%;min-width:0;padding:13px 12px;border:0;outline:0;font:inherit;font-size:15px;color:var(--ink);background:#0c151a}input::placeholder{color:#66767d}.hint{font-size:12px;color:#74858d;margin:8px 0 0;line-height:1.5}button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:9px;background:var(--green);color:#062012;font-weight:750;font-size:14px;padding:13px 16px;margin-top:22px;transition:background .15s,transform .15s}.primary:hover{background:#46e879;transform:translateY(-1px)}.primary:disabled{opacity:.65;cursor:wait;transform:none}.status{min-height:22px;margin-top:13px;font-size:13px;color:#ff8a80;line-height:1.5}.status.ok{color:var(--green)}.result{display:none;margin-top:4px;padding:17px;border:1px solid #27543c;border-radius:10px;background:#0e2119;text-align:center}.result-label{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#91a2aa}.code{font-variant-numeric:tabular-nums;font-size:28px;letter-spacing:5px;font-weight:750;color:var(--green);margin:9px 0 12px}.result-hint{font-size:12px;color:#adbbc0;line-height:1.55}.connection-state{font-size:12px;color:#c3d0d4;line-height:1.5;margin-top:12px}.copy{border:1px solid #365047;border-radius:8px;background:#12251d;padding:9px 14px;margin-top:13px;color:#dce8e2;font-weight:650;font-size:12px}.copy:hover{background:#18382a}.footer{max-width:920px;margin:-38px auto 25px;text-align:center;color:#70828a;font-size:12px}.footer strong{color:#a8b8bd}
-@media(max-width:720px){.topbar{height:66px;padding:0 18px}.secure{font-size:11px}main{grid-template-columns:1fr;margin:18px auto 50px;width:min(100% - 24px,540px);border-radius:14px}.intro{padding:29px 25px 20px;border-right:0;border-bottom:1px solid var(--line)}.intro h1{font-size:24px}.lead{margin-bottom:19px}.steps li{padding-bottom:15px}.panel{padding:28px 25px 32px}.footer{margin:-38px 16px 24px}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b141a;color:#e9edef}
+.card{width:100%;max-width:360px;background:#111b21;border:1px solid #22323a;border-radius:14px;padding:22px}
+h1{margin:0 0 6px;font-size:19px}
+p{margin:0 0 14px;font-size:13px;color:#8696a0;line-height:1.5}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #2a3b42;background:#0b141a;color:#fff;font-size:16px;outline:0}
+input:focus{border-color:#25d366}
+button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#25d366;color:#062012;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{margin-top:12px;font-size:13px;color:#ff8a80;line-height:1.4;min-height:18px}
+.ok{color:#25d366}
+.code{display:none;margin-top:12px;padding:12px;text-align:center;background:#0e2119;border:1px solid #27543c;border-radius:8px;font-size:12px;color:#8696a0}
+.code b{display:block;font-size:26px;letter-spacing:3px;color:#25d366;margin-bottom:6px;user-select:all}
+small{display:block;font-size:12px;color:#8696a0;margin-top:16px;text-align:center}
+</style>
+</head>
 <body>
-<header class="topbar"><div class="brandmark" aria-hidden="true">◉</div><div class="brand">𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ</div><div class="secure"><span aria-hidden="true">🔒</span><span>Private device linking</span></div></header>
-<main>
-<section class="intro"><div class="eyebrow">Connect WhatsApp</div><h1>Link your account with a phone number</h1><p class="lead">Generate a one-time code and enter it in WhatsApp to link this bot as a companion device.</p>
-<ol class="steps"><li>Enter the WhatsApp number you want to link, including its country calling code.</li><li>Open WhatsApp on your phone. Go to <strong>Settings → Linked devices</strong>.</li><li>Tap <strong>Link a device</strong>, choose <strong>Link with phone number instead</strong>, then enter the code shown here.</li></ol>
-<div class="note">Only enter the code into the official WhatsApp app on a device you control. Never share your linking code with anyone.</div></section>
-<div class="note">Only enter the code into the official WhatsApp app on a device you control. Never share your linking code. WhatsApp controls linked-device limits and may rate-limit repeated requests.</div></section>
-<section class="panel"><h2>Generate a linking code</h2><p>Each request creates a separate bot session on this server.</p>
-<form id="pairForm"><label class="field-label" for="number">Phone number</label><div class="input-wrap"><span class="prefix">🌐</span><input id="number" name="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Country code and number" required minlength="8" maxlength="20" aria-describedby="numberHint"></div><p class="hint" id="numberHint">Include your country code. Type digits only, without a leading plus sign.</p><button class="primary" id="submit" type="submit">Continue</button></form>
-<div class="status" id="status" role="status" aria-live="polite"></div><section class="result" id="result" aria-live="polite"><div class="result-label">YOUR LINKING CODE</div><div class="code" id="code"></div><div class="result-hint">In WhatsApp, select <strong>Link with phone number instead</strong> and enter this code. Each request creates a separate session.</div><div class="connection-state" id="connectionState">Waiting for WhatsApp to finish linking…</div><button type="button" class="copy" id="copy">Copy code</button></section>
-</section></main><footer class="footer">A pairing page for <strong>0% Code Breaker</strong> · Founder: Win Chrispus</footer>
+<div class="card">
+<h1>Link a device</h1>
+<p>Enter your WhatsApp number with country code (no + sign).</p>
+<input id="n" type="tel" inputmode="numeric" placeholder="254794648028" autocomplete="tel">
+<button id="b">Generate code</button>
+<div class="msg" id="m"></div>
+<div class="code" id="c"><b id="k"></b>WhatsApp → Linked devices → Link with phone number</div>
+<small>0% Code Breaker</small>
+</div>
 <script>
-const form=document.getElementById('pairForm'),btn=document.getElementById('submit'),statusBox=document.getElementById('status'),result=document.getElementById('result'),codeBox=document.getElementById('code');
-form.addEventListener('submit',async e=>{e.preventDefault();const number=document.getElementById('number').value.replace(/[^0-9]/g,'');if(number.length<8||number.length>15){statusBox.className='status';statusBox.textContent='Enter a valid number with country code.';return}
-btn.disabled=true;btn.textContent='Connecting…';statusBox.className='status';statusBox.textContent='Requesting a code from WhatsApp…';result.style.display='none';
-try{const r=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({number})});const text=await r.text();let data;try{data=JSON.parse(text)}catch(_){throw new Error('The pairing service returned an invalid response (HTTP '+r.status+'). Please try again.')}if(!r.ok)throw new Error(data.error||'Could not generate a code.');if(!data.code)throw new Error('The pairing service did not return a code.');codeBox.textContent=data.code;result.style.display='block';statusBox.className='status ok';statusBox.textContent='Code generated. Finish linking in WhatsApp.';const state=document.getElementById('connectionState');state.textContent='Waiting for WhatsApp to finish linking…';if(statusPoll)clearInterval(statusPoll);statusPoll=setInterval(()=>pollSession(data.session),2500);pollSession(data.session)}
-catch(err){statusBox.className='status';statusBox.textContent=err.message}finally{btn.disabled=false;btn.textContent='Continue'}});
-let statusPoll=null;async function pollSession(id){try{const r=await fetch('/api/session/'+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)return;const data=await r.json();const state=document.getElementById('connectionState');if(data.state==='active'){state.textContent='✓ WhatsApp connected — this bot session is active.';state.style.color='var(--green)';if(statusPoll)clearInterval(statusPoll)}else if(data.state==='logged_out'||data.state==='expired'||data.state==='disconnected'){state.textContent='This session ended. You can request another code at any time.';state.style.color='#ff8a80';if(statusPoll)clearInterval(statusPoll)}}catch(_){}}
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(codeBox.textContent);statusBox.className='status ok';statusBox.textContent='Code copied.'}catch(e){statusBox.className='status';statusBox.textContent='Select and copy the code manually.'}});
-</script></body></html>`;
+const n=document.getElementById('n'),b=document.getElementById('b'),m=document.getElementById('m'),c=document.getElementById('c'),k=document.getElementById('k');
+let t=null;
+b.onclick=async()=>{const number=n.value.replace(/\D/g,'');m.className='msg';c.style.display='none';
+if(number.length<8||number.length>15){m.textContent='Enter a valid number with country code.';return}
+b.disabled=true;b.textContent='Wait…';m.textContent='Getting your code…';
+try{const r=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.code)throw new Error(d.detail||d.error||'Try again in a minute.');k.textContent=d.code;c.style.display='block';m.className='msg ok';m.textContent='Enter this code in WhatsApp.';clearInterval(t);t=setInterval(()=>check(d.session),3000)}
+catch(e){m.textContent=e.message}finally{b.disabled=false;b.textContent='Generate code'}};
+async function check(id){try{const r=await fetch('/api/session/'+id);if(!r.ok)return;const d=await r.json();if(d.state==='active'){m.textContent='Connected ✓';clearInterval(t)}}catch(_){}}
+</script>
+</body>
+</html>`;
+
+// WhatsApp only accepts a pairing request after the websocket is open and the
+// server has sent <pair-device> (Baileys emits `connecting` before opening).
+function waitForSocketReady(socket, timeoutMs = 30000) {
+    return new Promise((resolve, reject) => {
+        let timer;
+        const onUpdate = ({ connection, qr, lastDisconnect }) => {
+            if (qr || connection === 'open') finish();
+            else if (connection === 'close') finish(lastDisconnect?.error || new Error('WhatsApp connection closed.'));
+        };
+        function finish(err) {
+            clearTimeout(timer);
+            socket.ev.off('connection.update', onUpdate);
+            err ? reject(err) : resolve();
+        }
+        timer = setTimeout(() => finish(new Error('Timed out connecting to WhatsApp.')), timeoutMs);
+        socket.ev.on('connection.update', onUpdate);
+    });
+}
+
+function stopSession(sessionDir) {
+    const socket = sessionSockets.get(sessionDir);
+    intentionallyStoppedSessions.add(sessionDir);
+    sessionSockets.delete(sessionDir);
+    try { socket?.end(new Error('Pairing stopped')); } catch {}
+}
+
+async function requestPairingCode(sessionDir, number, attempts = 2) {
+    let lastError;
+    for (let i = 1; i <= attempts; i++) {
+        try {
+            if (i > 1) { stopSession(sessionDir); rmSync(sessionDir, { recursive: true, force: true }); }
+            fs.mkdirSync(sessionDir, { recursive: true });
+            const socket = await startBot(sessionDir, true);
+            if (!socket) throw new Error('WhatsApp socket could not be started.');
+            await waitForSocketReady(socket);
+            const code = await socket.requestPairingCode(number);
+            if (!code) throw new Error('WhatsApp did not return a pairing code.');
+            return { socket, code: String(code).match(/.{1,4}/g)?.join('-') || code };
+        } catch (error) {
+            lastError = error;
+            console.warn(`[pairing] attempt ${i} failed:`, error?.message || error);
+            stopSession(sessionDir);
+        }
+    }
+    throw lastError;
+}
 
 const pairingServer = require('http').createServer(async (req, res) => {
     const send = (status, body, type='application/json; charset=utf-8') => {
@@ -162,57 +221,37 @@ const pairingServer = require('http').createServer(async (req, res) => {
     req.on('data', chunk => { raw += chunk; if (raw.length > 2048) req.destroy(); });
     req.on('end', async () => {
         let sessionDir = null;
-        let socket = null;
         let sessionId = null;
         try {
             const body = JSON.parse(raw || '{}');
             const number = String(body.number || '').replace(/[^0-9]/g, '');
-            const Phone = require('awesome-phonenumber');
-            if (number.length < 8 || number.length > 15 || !Phone('+' + number).isValid()) {
+            if (number.length < 8 || number.length > 15 || !PhoneNumber('+' + number).isValid()) {
                 return send(400, JSON.stringify({error:'Enter a valid WhatsApp number with country code.'}));
             }
-            // Fresh, unique credentials for every request; the same phone may
-            // create multiple independently stored linked-device sessions.
             sessionId = crypto.randomBytes(8).toString('hex');
             sessionDir = path.join(SESSIONS_DIR, `${number}-${sessionId}`);
-            pairingRequests.set(sessionId, Date.now());
             sessionStatuses.set(sessionId, { state: 'waiting' });
-            socket = await startBot(sessionDir, true);
-            if (!socket) throw new Error('WhatsApp socket could not be started.');
-            const code = await socket.requestPairingCode(number);
-            if (!code) throw new Error('WhatsApp did not return a pairing code.');
-            // Remove abandoned unlinked requests after ten minutes.
+            const { code } = await requestPairingCode(sessionDir, number);
+            // Drop sessions that were never linked after ten minutes.
             const timer = setTimeout(() => {
                 const live = sessionSockets.get(sessionDir);
                 if (live && !live.user && !live.authState?.creds?.registered) {
                     sessionStatuses.set(sessionId, { state: 'expired' });
-                    sessionSockets.delete(sessionDir);
-                    intentionallyStoppedSessions.add(sessionDir);
-                    try { live.end(new Error('Pairing request expired')); } catch {}
+                    stopSession(sessionDir);
                     rmSync(sessionDir, { recursive: true, force: true });
                 }
                 pendingPairingTimers.delete(sessionId);
             }, 10 * 60 * 1000);
             timer.unref?.();
             pendingPairingTimers.set(sessionId, timer);
-            pairingRequests.delete(sessionId);
-            return send(200, JSON.stringify({code:String(code).match(/.{1,4}/g)?.join('-') || code, session: sessionId}));
+            console.log(`[pairing] code generated for ${number.slice(0, 4)}****${number.slice(-2)}`);
+            return send(200, JSON.stringify({ code, session: sessionId }));
         } catch (error) {
-            if (sessionId) {
-                pairingRequests.delete(sessionId);
-                sessionStatuses.set(sessionId, { state: 'disconnected' });
-            }
-            if (sessionDir) {
-                const failedSocket = socket || sessionSockets.get(sessionDir);
-                if (failedSocket) {
-                    intentionallyStoppedSessions.add(sessionDir);
-                    sessionSockets.delete(sessionDir);
-                    try { failedSocket.end(new Error('Pairing code request failed')); } catch {}
-                }
-                rmSync(sessionDir, { recursive: true, force: true });
-            }
-            console.error('[pairing website]', error?.message || error);
-            return send(500, JSON.stringify({error:'Pairing code could not be generated. Please try again shortly.'}));
+            if (sessionId) sessionStatuses.set(sessionId, { state: 'disconnected' });
+            if (sessionDir) { stopSession(sessionDir); setTimeout(() => rmSync(sessionDir, { recursive: true, force: true }), 1500); }
+            console.error('[pairing]', error?.stack || error);
+            const detail = String(error?.message || error || 'Unknown error').slice(0, 160);
+            return send(500, JSON.stringify({ error: 'Could not generate a code. Try again in a minute.', detail }));
         }
     });
 });
