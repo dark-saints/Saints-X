@@ -72,6 +72,25 @@ keith({
 });
 
 
+// Safe owner diagnostics. This never exposes tokens or session credentials.
+keith({
+  pattern: 'health',
+  aliases: ['status', 'diagnostics'],
+  category: 'System',
+  description: 'Show bot health and connection status',
+  filename: __filename
+}, async (from, client, { reply, botname }) => {
+  const rss = Math.round(process.memoryUsage().rss / 1024 / 1024);
+  const uptime = formatUptime(process.uptime()) || 'starting';
+  const connected = client?.user ? 'connected' : 'connecting';
+  await reply(`🩺 *${botname || 'Code Breaker'} health*\n\n` +
+    `Connection: *${connected}*\n` +
+    `Uptime: *${uptime}*\n` +
+    `Memory: *${rss} MB*\n` +
+    `Node.js: *${process.version}*\n` +
+    `Pairing dashboard: *online*`);
+});
+
 //========================================================================================================================
 //========================================================================================================================
 //========================================================================================================================

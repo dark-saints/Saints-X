@@ -79,7 +79,9 @@ keith({
 }, async (from, client, conText) => {
   initializeCommands();
   const prefix = conText.prefix || '.';
-  const categories = Object.keys(commandList).sort();
+  const requested = String(conText.args?.[0] || '').toUpperCase();
+  const allCategories = Object.keys(commandList).sort();
+  const categories = requested && commandList[requested] ? [requested] : allCategories;
   const body = [
     `╭━━━〔 ${conText.botname || 'Code Breaker'} 〕━━━╮`,
     `┃ Total commands: ${totalCommands}`,
@@ -87,9 +89,27 @@ keith({
     '',
     ...categories.map(cat => `*${cat}*\n${commandList[cat].map(cmd => `${prefix}${cmd}`).join('  ')}`),
     '',
-    `Use ${prefix}menu2 or ${prefix}menu3 for alternate menus.`
+    `Choose a category below, or use ${prefix}menu <category>.`
   ].join('\\n');
-  await client.sendMessage(from, { text: body }, { quoted: conText.mek });
+  const sections = [{ title: 'Command categories', rows: categories.map(cat => ({
+    title: cat,
+    description: `${commandList[cat].length} commands`,
+    rowId: `${prefix}menu ${cat.toLowerCase()}`
+  })) }];
+  try {
+    await client.sendMessage(from, {
+      list: {
+        body,
+        title: conText.botname || 'Code Breaker',
+        footer: 'Select a category',
+        buttonText: 'Browse categories',
+        sections
+      }
+    }, { quoted: conText.mek });
+  } catch (error) {
+    console.warn('[menu] list message unavailable, using text fallback:', error.message);
+    await client.sendMessage(from, { text: body }, { quoted: conText.mek });
+  }
 });
 
 //========================================================================================================================

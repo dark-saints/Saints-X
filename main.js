@@ -241,6 +241,7 @@ async function handleMessages(sock, messageUpdate, printLog) {
             message.message?.extendedTextMessage?.text?.trim() ||
             message.message?.imageMessage?.caption?.trim() ||
             message.message?.videoMessage?.caption?.trim() ||
+            message.message?.listResponseMessage?.singleSelectReply?.selectedRowId ||
             ''
         );
 
